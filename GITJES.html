@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Nilai Remedial Siswa</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:20px;
+
+    /* Background lebih berwarna */
+    background: linear-gradient(135deg,
+    #667eea,
+    #764ba2,
+    #ff6a88,
+    #ffb199,
+    #43e97b,
+    #38f9d7);
+
+    background-size:400% 400%;
+    animation: warnaGerak 15s ease infinite;
+}
+
+@keyframes warnaGerak{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    color:white;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:linear-gradient(45deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f4f6f9;
+}
+
+input{
+    width:70px;
+    padding:6px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+.remedial{
+    background:#ffd6d6 !important;
+}
+
+ul{
+    background:#eef2f7;
+    padding:15px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📊 Sistem Nilai & Remedial Siswa XII-G</h1>
+
+<div class="container">
+
+<p>KKM :
+<input type="number" id="kkm" value="75" onchange="cekNilai()">
+</p>
+
+<table id="tabelNilai">
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Siswa</th>
+<th>Nilai</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>Alessandro Rafael Ferdiyanto</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Alexander Karyadi</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Alfi Quaresma Aguero</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Anastasya Permata Sari</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Cahaya Nur Alliya</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Christyan Doni Saputra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Delbert Noah Dermawan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Edelwin Suviryananda Yovandra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Ervan Kurniawan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Farel Faidil Mili</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Farizha Aqila</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Fathir Rezky Anandaputra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Felicia Selistio</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Fitri Nurfaizah Chairani</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Jason Leonard Hadiputra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>Jennifer Jacquelin Tan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>Jenson Hernando</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>Jessica Amelia Tandyo</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>Jordan Thiery Kurniawan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>Keylin Candra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>21</td>
+<td>Khaedar Anas</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>22</td>
+<td>Lois Marcello</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>23</td>
+<td>Marciano Liputra</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>24</td>
+<td>Melinda Odelia Xie</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>25</td>
+<td>Muhammad Radeffa Putra Irawan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>26</td>
+<td>Nailah Alya Ramadhani</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>27</td>
+<td>Nazwa Islamy Ramadhani</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>28</td>
+<td>Nurlintang Aurellia An Nashifah</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>29</td>
+<td>Radisya Aryadika Maulana</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>30</td>
+<td>Rafa Adhitya Dermanto</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>31</td>
+<td>Rara Cinta Julinar</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>32</td>
+<td>Regita Octavia Palebangan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>33</td>
+<td>Ridwan</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>34</td>
+<td>Steven Edwards</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>35</td>
+<td>Vincent Louis Kang</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>36</td>
+<td>Violita Erlani Putri</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>37</td>
+<td>Yandri Tonapa</td>
+<td><input type="number" onkeyup="cekNilai()"></td>
+<td class="status"></td>
+</tr>
+
+</tbody>
+</table>
+
+<h2>📋 Daftar Siswa Remedial XII-G</h2>
+<ul id="listRemedial"></ul>
+
+</div>
+
+<script>
+
+function cekNilai(){
+
+let kkm = document.getElementById("kkm").value;
+let tabel = document.getElementById("tabelNilai");
+let inputs = tabel.querySelectorAll("tbody input");
+let list = document.getElementById("listRemedial");
+
+list.innerHTML = "";
+
+inputs.forEach((input)=>{
+
+let nilai = input.value;
+let row = input.parentElement.parentElement;
+let nama = row.cells[1].innerText;
+let statusCell = row.querySelector(".status");
+
+row.classList.remove("remedial");
+
+if(nilai !== ""){
+
+if(parseInt(nilai) < parseInt(kkm)){
+
+statusCell.innerText = "Remedial";
+statusCell.style.color = "red";
+row.classList.add("remedial");
+
+let li = document.createElement("li");
+li.innerText = nama + " (" + nilai + ")";
+list.appendChild(li);
+
+}else{
+
+statusCell.innerText = "Tuntas";
+statusCell.style.color = "green";
+
+}
+
+}else{
+
+statusCell.innerText = "";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
